@@ -25,7 +25,7 @@ To install and run the project:
     | model/MODEOQ80.BIN |
 
 4. Insert the SDCard into the Tab5.
-5. Start the Arduino IDE and load the PocketBot.ino Sketch from the PocketBot/PocketBot sub-directory.
+5. Start the Arduino IDE and load the PocketBot.ino Sketch from the PocketBot/PocketBot subdirectory.
 6. Build and flash the Sketch the to Tab5.
 7. Press the power button on the Tab5 once to restart the device.
 8. Start asking questions about baking cookies like "What cookies do you know how to make?" or "How do I make oatmeal raisin cookies?".
@@ -33,7 +33,7 @@ To install and run the project:
 # Background
 In early 2023, I came across nanoGPT (https://github.com/karpathy/nanogpt) which could create Shakespeare like language. I just checked this link (December 2026) and it suggests using https://github.com/karpathy/nanochat instead. My employer (a legacy mainframe manufacturer), at the time, was putting a lot of work into AI and chatbots. We were all tasked with finding use cases for AI in our organization. I ran nanoGPT to see what it could do. It worked as advertised.
 
-The nanoGPT page has a section about reproducing GPT2 and fine tuning a model. I ran the GPT2 training and then I naively took one of our programming manuals (ALGOL-68 to be exact) and ran through the fine tuning instructions. The results were pretty bad. Asking as chatbot running this model to describe a particular ALGOL statement, output a sequence of formatting characters like "-", "|" etc. which I had not removed from tables with the manual sections. Even after cleaning up the text, results were not great.
+The nanoGPT page has a section about reproducing GPT2 and fine-tuning a model. I ran the GPT2 training and then I naively took one of our programming manuals (ALGOL-68 to be exact) and ran through the fine-tuning instructions. The results were pretty bad. Asking a chatbot running this model to describe a particular ALGOL statement, output a sequence of formatting characters like "-", "|" etc. which I had not removed from tables with the manual sections. Even after cleaning up the text, results were not great.
 
 If you have never trained a model before, data quality is by far the most important aspect of the process. Garbage in, garbage out, as they say.
 
@@ -86,7 +86,7 @@ There is a project called Colibri (https://github.com/JustVugg/colibri) which ca
 
 Note that the model sizes quoted here have already been quantized to Q8_0 (8-bit values), which saves a considerable amount of space. While researching this project, I evaluated some chatbots that used SmolLM2-135M without quantization (32-bit floating point), quantized to Q8_0 and then Q4 (4-bit values). Although the Q4 model worked, it did not work as well as the full 32-bit float or Q8_0 models.
 
-In order to fit on an ESP32-P4 microcontroller, I needed a model that would fit comfortably in 32MB PSRAM, and so I decided that I needed to train my model from scratch without any fine-tuning. Initially, I started with a classic ChatML format where there is a system, user and assistant prompt (JSON format):
+In order to use a an ESP32-P4 microcontroller, I needed a model that would fit comfortably in 32MB PSRAM. I decided training a model from scratch without any fine-tuning would be the best approach. Initially, I started with a classic ChatML format where there is a system, user and assistant prompt (JSON format):
 
 	[
 		"messages":
@@ -97,7 +97,7 @@ In order to fit on an ESP32-P4 microcontroller, I needed a model that would fit 
 		}
 	]
 
-All questions need to be in this format, and require slight variations so the training learns how to answer different forms of the question:
+All questions need to be in this format, and require slight variations, so the training learns how to answer different forms of the question:
 
 	[
 		"messages":
@@ -298,7 +298,7 @@ Using your preferred method (command shell or other tool), download the PocketBo
 | - |
 | git clone https://github.com/davygotgit/PocketBot.git |
 
-This will create a sub-directory, in the current working directory, called PocketBot.
+This will create a subdirectory, in the current working directory, called PocketBot.
 
 Using your preferred method (command shell or other tool), download the llama2.c repository. An example using a command shell follows:
 
@@ -306,7 +306,7 @@ Using your preferred method (command shell or other tool), download the llama2.c
 | - |
 | git clone https://github.com/karpathy/llama2.c.git |
 
-All the following steps will be carried out in the llama2.c sub-directory:
+All the following steps will be carried out in the llama2.c subdirectory:
 
 | |
 | - |
@@ -351,14 +351,14 @@ To:
 | - |
 | DATA_CACHE_DIR = "data/cookies" |
 
-Make sure the sub-directory data/cookies/tok2048 exists:
+Make sure the subdirectory data/cookies/tok2048 exists:
 
 | OS | Command |
 | :--- | :--- |
 | Windows | mkdir data\cookies\tok2048 |
 | Linux/macOS | mkdir -p data/cookies/tok2048 |
 
-From the PocketBot sub-directory, copy the json/recipes.json file, all the Python scripts in python/*.py, and text/*.txt files to the llama2.c sub-directory. Here's an example:
+From the PocketBot subdirectory, copy the json/recipes.json file, all the Python scripts in python/*.py, and text/*.txt files to the llama2.c subdirectory. Here's an example:
 
 | OS | Command |
 | :--- | :--- |
@@ -488,7 +488,7 @@ Once the SDCard has been formatted, and recognized by the OS, the following file
 | llama2.c/tokenizer.bin | TOKENS.BIN |
 | llama2.c/cookie_q80.bin | MODELQ80.BIN |
 
-The strict 8.3 format name prevents the filename taking took much space in the FAT. However, at 4 files, this really does not impact space at all.
+The strict 8.3 format name prevents the filename taking too much space in the FAT. However, at 4 files, this really does not impact space at all.
 
 After copying, the root directory of the SDCard should contain the following files:
 
@@ -498,7 +498,7 @@ After copying, the root directory of the SDCard should contain the following fil
 
 Eject the SDCard and insert it into the M5Stack Tab5. 
 
-Start the Arduino IDE and open the PocketBot.ino Sketch in the PocketBot/PocketBot sub-directory. Flash the Sketch to the Tab5 and start asking questions. Depending on the question, the Tab5 can reach ~6.9 tokens/second.
+Start the Arduino IDE and open the PocketBot.ino Sketch in the PocketBot/PocketBot subdirectory. Flash the Sketch to the Tab5 and start asking questions. Depending on the question, the Tab5 can reach ~6.9 tokens/second.
 
 # Model Information
 
@@ -535,7 +535,7 @@ The project has the following file structure:
 | python/prepare_data.py | Reads the recipes.json file and creates train.txt which is used by train.py to train the model. The train.txt file is in the correct format with variations of each recipe, troubleshooting and safety tips and off-topic questions. |
 | python/build_keywords.py | Reads recipes.json and creates a list of baking related keywords, sorts the keywords, and writes the results to keywords.txt. The keywords.txt is used by the PocketBot sketch to determine if a question is on-topic or off-topic. |
 | python/train_tokenizer.py | This script reads train.txt and creates the custom tokens file tokenizer.bin which contains a domain specific (cookie baking) vocabulary. |
-| python/pretokenize.py	| This script reads train.txt and creates the files data/cookies/tok2048/train.bin and data/cookies/tok2048/val.bin which which contain fixed binary arrays of token IDs. These files are used by train.py during training. |
+| python/pretokenize.py	| This script reads train.txt and creates the files data/cookies/tok2048/train.bin and data/cookies/tok2048/val.bin which contain fixed binary arrays of token IDs. These files are used by train.py during training. |
 | python/check.py	| This script validates uses recipes.json to validate each cookie returns a valid recipe and instructions. The script also checks some recommendations, troubleshooting and safety tips. This gives an overall idea of the accuracy of the model. |
 | python/truncated.py	| This script shows recipes that have been truncated. After running prepare_data.py, some recipes are slightly longer than 384 tokens, only by a couple of words. This script can be used to find the recipes and adjust wording to produce shorter entries. |
 | python/chat.py | A script that works like an interactive chatbot. The script calls into runq to asks single questions and outputs the result. |
@@ -549,5 +549,8 @@ The project has the following file structure:
 | model/cookie_tok.vocab | The model's vocabulary. |
 | model/cookie_tok.model | A binary file containing the mathematical model, rules and merge tables for the tokenizer. |
 
-All python scripts were coded with an AI assistant, as were some of the optimizations for matmul() and forward() functions.
+All python scripts were coded with an AI assistant, as were some optimizations for matmul() and forward() functions.
+
+# What if I Want to Train a Different Domain?
+
 
