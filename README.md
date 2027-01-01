@@ -230,7 +230,8 @@ A percentage of these questions get mixed into the training data to teach the mo
 
 I tried the standard system|user|assistant format, but this did not work too well. After some additional search I settled on the following JSONL format:
 
-	Question: I need to know any allergy safety tips for baking cookies? Answer: Safety tip: Ensure guests are aware these contain wheat, dairy, eggs, and soy (often found in chocolate chips). </s>
+	Question: I need to know any allergy safety tips for baking cookies? Answer: Safety tip: Ensure guests are aware these contain wheat, dairy, eggs, and soy (often found in chocolate chips). 
+	===END===
 
 This format is smaller and fits better with concise questions and answers. Each entry in the JSONL file has:
 
@@ -268,12 +269,24 @@ Here's an example of an off-topic question:
 	Question: How does Wi-Fi transmit data through the air? Answer: I only know about baking cookies. Ask me for a cookie recipe!
     ===END===
 
-I tried to keep the answers as concise as possible. This is another aspect of trying to fit the model into the memory provided by an ESP32-P4. Each entry must fit into 384 (seq_len) tokens (250-300 words) as this saves ~1.5MB RAM over a seq_len length of 512. The current model uses ~28MB of PSRAM and adding another 1.5MB to that pushes the system uncomfortable close to the 30MB maximum. Although the ESP32-P4 has 32MB PSRAM, not all of it is available for user programs. Around 31.46MB is available for usage. The current model leaves ~3MB PSRAM available, once everything is loaded into memory.
+I tried to keep the answers as concise as possible. This is another aspect of trying to fit the model into the memory provided by an ESP32-P4. Each entry must fit into 384 (seq_len) tokens (250-300 words) as this saves ~1.5MB RAM over a seq_len length of 512. The current model uses ~28MB of PSRAM and adding another 1.5MB to that pushes the system uncomfortable close to the 31MB maximum. Although the ESP32-P4 has 32MB PSRAM, not all of it is available for user programs. Around 31.46MB is available for usage. The current model leaves ~3MB PSRAM available, once everything is loaded into memory.
 
 Source data should also be spell checked, as typos will transfer to the trained model. I had a couple of places where "Allergy" had been typed as "Allgery". Running recipes.json through a spell check caught that mistake, and a few others.
 
+# Training Pipeline
+This project leverages Karpathy's llama2.c repository. This gave me a way to use a trusted training mechanism and utilities, like train.py and export.py. The model can be validated by using the runq.c utility, and runq.c can also be reused in the Arduino Sketch to provide inference on the Tab5. Here's an overview of the training pipeline:
+
+| Step | Notes |
+| :--- | :--- |
+| prepare_data.py | Takes recipes.json, outputs cookie recommendations, recipes, baking steps, troubleshooting and safety tips, and off-topic questions into a file called train.txt in the correct format for consumption by train.py. |
+| build_keywords.py | Reads recipes.json to create a list of valid keywords. This file in used by the Arduino sketch to detect off-topic questions without running the question through the model. |
+| train_tokenizer.py | |
+| pretokenize.py | |
+| train.py | Trains the model. |
+| export.py | Converts the trained model from 32-bit floating point (F32) to Q8_0 (8-bit quantized) which significantly reduces the size of the model to ~19MB. |
+
 # How to Train the Model
-Follow the instructions here to install and configure the Arduino IDE for use with the M5Stack Tab5:
+Use the following instructions to install and configure the Arduino IDE for use with the M5Stack Tab5:
 
 | |
 | - |
@@ -283,17 +296,17 @@ Using your preferred method (command shell or other tool), download the PocketBo
 
 | |
 | - |
-| git clone https://github.com/????/????.git |
+| git clone https://github.com/davygotgit/PocketBot.git |
 
 This will create a sub-directory, in the current working directory, called PocketBot.
 
-Using your preferred method (command shell or other tool), download llama2.c. An example using a command shell follows:
+Using your preferred method (command shell or other tool), download the llama2.c repository. An example using a command shell follows:
 
 | |
 | - |
 | git clone https://github.com/karpathy/llama2.c.git |
 
-All the following steps will be carried out in the llama2.c subdirectory:
+All the following steps will be carried out in the llama2.c sub-directory:
 
 | |
 | - |
@@ -507,7 +520,7 @@ Here's some information about the model:
 | **Training Dataset** | `18,474` Q&A pairs | `16,626` train / `1,848` val (`16.1%` off-topic refusals) |
 | **Training Hyperparameters** | `3,600` steps | Effective batch `16` (`8 × 2`), `lr = 4e-4`, `float32` |
 | **Target Hardware** | M5Stack Tab5 | ESP32-P4 dual-core RISC-V @ 360 MHz, 32 MB PSRAM |
-| **On-Device Inference Speed** | **`~6.9 tok/s`** | Dual-core ESP32-P4 128-bit PIE SIMD (`esp.vmulas.s8.xacc`) |
+| **On-Device Inference Speed** | **`~6.9 tok/s`** | Dual-core ESP32-P4 128-bit PIE SIMD |
 
 # Project Files
 The project has the following file structure:
@@ -523,7 +536,7 @@ The project has the following file structure:
 | python/build_keywords.py | Reads recipes.json and creates a list of baking related keywords, sorts the keywords, and writes the results to keywords.txt. The keywords.txt is used by the PocketBot sketch to determine if a question is on-topic or off-topic. |
 | python/train_tokenizer.py | This script reads train.txt and creates the custom tokens file tokenizer.bin which contains a domain specific (cookie baking) vocabulary. |
 | python/pretokenize.py	| This script reads train.txt and creates the files data/cookies/tok2048/train.bin and data/cookies/tok2048/val.bin which which contain fixed binary arrays of token IDs. These files are used by train.py during training. |
-| python/check.py	| This script validates uses receipes.json to validate each cookies returns a valid recipe and instructions. The script also checks some recommendations, troubleshooting and safety tips. This gives an overall idea of the accuracy of the model. It is rarely 100% accurate. |
+| python/check.py	| This script validates uses recipes.json to validate each cookie returns a valid recipe and instructions. The script also checks some recommendations, troubleshooting and safety tips. This gives an overall idea of the accuracy of the model. |
 | python/truncated.py	| This script shows recipes that have been truncated. After running prepare_data.py, some recipes are slightly longer than 384 tokens, only by a couple of words. This script can be used to find the recipes and adjust wording to produce shorter entries. |
 | python/chat.py | A script that works like an interactive chatbot. The script calls into runq to asks single questions and outputs the result. |
 | python/validate_train_data.py | This script validates the contains of train.txt against recipes.json to make sure all recipes and steps are correct. This can be helpful when determining whether there is any mismatch between the source recipe and the recipe trained. |
