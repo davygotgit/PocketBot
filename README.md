@@ -12,7 +12,7 @@ To run the project you need:
 4. A USB-A to USB-C cable to connect the PC to the Tab5.
 
 To install and run the project:
-1. Follow the instructions at https://docs.m5stack.com/en/arduino/m5tab5/program to install the Arduino IDE and prepare the environment.
+1. Follow the instructions at https://docs.m5stack.com/en/arduino/m5tab5/program to install the Arduino IDE and prepare the environment. Here's a quick video showing how to flash the [![Tab5](https://youtu.be/O-susQoSzBw)](https://youtu.be/O-susQoSzBw).
 2. Format an SDCard (8GB will be big enough) with FAT32.
 3. Clone this repository or download it as a ZIP file. This will create a PocketBot directory in the current working directory.
 4. Copy the following files, from the PocketBot directory to the SDCard:
@@ -84,9 +84,7 @@ Here's an example of an off-topic question:
 <img width="50%" height="50%" alt="otq" src="https://github.com/user-attachments/assets/f2af5f44-9c18-4cfd-b6a2-e3c842ad20bf" />
 
 
-Here's a video of the project being used:
-
-https://youtu.be/93aZ01z5-vw
+Here's a quick [![project video](https://youtu.be/93aZ01z5-vw)](https://youtu.be/93aZ01z5-vw).
 
 The project is not perfect, and the model can get confused. The training pipeline creates a keywords.txt file which is copied to an SDCard along with a splash screen graphic, the model and tokens. The keywords are used to validate whether a question is on-topic. Here's an example of a question that passes keyword validation, but gives the wrong answer:
 
