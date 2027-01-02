@@ -296,8 +296,8 @@ This project leverages Karpathy's llama2.c repository. This gave me a way to use
 | :--- | :--- |
 | prepare_data.py | Takes recipes.json, outputs cookie recommendations, recipes, baking steps, troubleshooting and safety tips, and off-topic questions into a file called train.txt in the correct format for consumption by train.py. |
 | build_keywords.py | Reads recipes.json to create a list of valid keywords. This file in used by the Arduino sketch to detect off-topic questions without running the question through the model. |
-| train_tokenizer.py | |
-| pretokenize.py | |
+| train_tokenizer.py | Creates a custom 2048 token vocabulary for the model. |
+| pretokenize.py | Improves training performance by pre-tokenizing input that can then be streamed by train.py. |
 | train.py | Trains the model. |
 | export.py | Converts the trained model from 32-bit floating point (F32) to Q8_0 (8-bit quantized) which significantly reduces the size of the model to ~19MB. |
 
@@ -550,8 +550,8 @@ The project has the following file structure:
 | images/SPLASH.JPG	| A splash screen for the Sketch UI. |
 | python/prepare_data.py | Reads the recipes.json file and creates train.txt which is used by train.py to train the model. The train.txt file is in the correct format with variations of each recipe, troubleshooting and safety tips and off-topic questions. |
 | python/build_keywords.py | Reads recipes.json and creates a list of baking related keywords, sorts the keywords, and writes the results to keywords.txt. The keywords.txt is used by the PocketBot sketch to determine if a question is on-topic or off-topic. |
-| python/train_tokenizer.py | This script reads train.txt and creates the custom tokens file tokenizer.bin which contains a domain specific (cookie baking) vocabulary. |
-| python/pretokenize.py	| This script reads train.txt and creates the files data/cookies/tok2048/train.bin and data/cookies/tok2048/val.bin which contain fixed binary arrays of token IDs. These files are used by train.py during training. |
+| python/train_tokenizer.py | This script reads train.txt and creates the custom tokens file tokenizer.bin which contains a 2048 token domain specific (cookie baking) vocabulary. |
+| python/pretokenize.py	| This script reads train.txt and creates the files data/cookies/tok2048/train.bin and data/cookies/tok2048/val.bin which contain fixed binary arrays of token IDs. These files are used by train.py during training to improve performance. |
 | python/check.py	| This script validates uses recipes.json to validate each cookie returns a valid recipe and instructions. The script also checks some recommendations, troubleshooting and safety tips. This gives an overall idea of the accuracy of the model. |
 | python/truncated.py	| This script shows recipes that have been truncated. After running prepare_data.py, some recipes are slightly longer than 384 tokens, only by a couple of words. This script can be used to find the recipes and adjust wording to produce shorter entries. |
 | python/chat.py | A script that works like an interactive chatbot. The script calls into runq to asks single questions and outputs the result. |
