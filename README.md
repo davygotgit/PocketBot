@@ -59,38 +59,38 @@ The M5Stack Tab5 is shown below:
 
 <img width="50%" height="50%" alt="tab5" src="https://github.com/user-attachments/assets/19721936-b698-4bd7-97d3-9b7e8fd63d0d" />
 
-The project has a boot screen:
+<br>The project has a boot screen:
 
 <img width="50%" height="50%" alt="splash" src="https://github.com/user-attachments/assets/f646394b-e061-4808-abd5-27ffa0c34bcb" />
 
 
-The interface to the chatbot is shown below:
+<br>The interface to the chatbot is shown below:
 
 <img width="50%" height="50%" alt="project" src="https://github.com/user-attachments/assets/fcbb3731-8f32-46f6-93f6-dee28647fd49" />
 
 
-The chatbot has a status line, user input and on screen keyboard. The Tab5 has an optional keyboard:
+<br>The chatbot has a status line, user input and on screen keyboard. The Tab5 has an optional keyboard:
 
 
 <img width="50%" height="50%" alt="tab5keyb" src="https://github.com/user-attachments/assets/898a54ec-b1a8-4541-bb9a-5a6d4246b2d8" />
 
 
-However, the keyboard attachment hides the SDCard slot and feels a bit awkward to use. Here's an example of an on-topic question:
+<br>However, the keyboard attachment hides the SDCard slot and feels a bit awkward to use. Here's an example of an on-topic question:
 
 <img width="50%" height="50%" alt="goodq" src="https://github.com/user-attachments/assets/c670090a-5998-4851-a854-053322fa797e" />
 
-Here's an example of an off-topic question:
+<br>Here's an example of an off-topic question:
 
 <img width="50%" height="50%" alt="otq" src="https://github.com/user-attachments/assets/f2af5f44-9c18-4cfd-b6a2-e3c842ad20bf" />
 
 
-Here's a quick [![project video](https://youtu.be/93aZ01z5-vw)](https://youtu.be/93aZ01z5-vw).
+<br>Here's a quick [![project video](https://youtu.be/93aZ01z5-vw)](https://youtu.be/93aZ01z5-vw).
 
 The project is not perfect, and the model can get confused. The training pipeline creates a keywords.txt file which is copied to an SDCard along with a splash screen graphic, the model and tokens. The keywords are used to validate whether a question is on-topic. Here's an example of a question that passes keyword validation, but gives the wrong answer:
 
 <img width="50%" height="50%" alt="confused" src="https://github.com/user-attachments/assets/9791fdbd-4d87-4a29-b1f6-59dfc2b8dfda" />
 
-The chatbot has some upfront processing to try and filter greetings and questions that might be off-topic.
+<br>The chatbot has some upfront processing to try and filter greetings and questions that might be off-topic.
 
 # Project Details
 
