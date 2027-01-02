@@ -569,4 +569,14 @@ All python scripts were coded with an AI assistant, as were some optimizations f
 
 # What if I Want to Train a Different Domain?
 
+The PocketBot framework could be used to train other domain specific models. The main items to consider are:
+
+1. Create concise source material. Each question and answer should be kept under 384 tokens (250-300 words).
+2. A different prepare_data.py script would have to created to read the new source material and create a train.txt file in the the correct format.
+3. Use common anchor questions like "How do I..." and "How would I..." as well as variations on the questions, like "Is it possible to...", to widen the model.
+4. Include off-topic questions so the model learns what is on-topic and what is not.
+5. Use a domain relevant SPLASH.JPG for the boot screen.
+6. Look into strengthening the PocketBot script to avoid sending greetings and off-topic questions through the model. It's much faster.
+7. The ESP32-P4 should be able to support a 21M parameter model. The current example is ~17M parameters. However, keep an eye on PSRAM usage.
+
 
