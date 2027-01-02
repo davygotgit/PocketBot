@@ -86,6 +86,7 @@ Here's an example of an off-topic question:
 
 Here's a video of the project being used:
 
+https://youtu.be/93aZ01z5-vw
 
 The project is not perfect, and the model can get confused. The training pipeline creates a keywords.txt file which is copied to an SDCard along with a splash screen graphic, the model and tokens. The keywords are used to validate whether a question is on-topic. Here's an example of a question that passes keyword validation, but gives the wrong answer:
 
