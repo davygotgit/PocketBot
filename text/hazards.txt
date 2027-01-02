@@ -1,0 +1,78 @@
+# Format: hazard | question_template
+# Templates without {lower} generate general safety Q&As (~30 examples per hazard).
+# Templates with {lower} generate recipe-specific safety Q&As.
+
+allergy | what is the allergy safety tip for {lower} cookies?
+allergy | are there allergen precautions for {lower} cookies?
+allergy | give me an allergy safety tip for baking cookies.
+allergy | how do I prevent cross-contamination when baking cookies?
+
+burn | what is the burn safety tip for {lower} cookies?
+burn | how do I avoid burns when baking {lower} cookies?
+burn | give me an oven safety tip.
+burn | what is an oven safety tip?
+burn | how do i stay safe around a hot oven?
+burn | how do I avoid burns when baking cookies?
+
+clean | what is the cleaning safety tip for {lower} cookies?
+clean | how should I clean up after making {lower} cookies?
+clean | give me a kitchen cleaning safety tip for baking cookies.
+
+dust | what is the flour or powdered sugar dust tip for {lower} cookies?
+dust | how do I avoid inhaling flour or sugar dust when baking?
+
+electric | what is the electrical safety tip when making {lower} cookies?
+electric | give me a stand mixer electrical safety tip for baking cookies.
+
+explode | what is the pressure or explosion safety tip for {lower} cookies?
+explode | how do I prevent splatters or bursting when heating ingredients for cookies?
+
+foam | what is the foaming safety tip when making {lower} cookies?
+foam | how do I prevent butter or syrup from boiling over when baking?
+
+fragile | how do I handle fragile {lower} cookies safely?
+fragile | what is the handling tip so {lower} cookies don't break?
+
+heat | what is the heat safety tip for {lower} cookies?
+heat | give me a hot pan safety tip for baking cookies.
+
+mechanical | what is the mixer safety tip for {lower} cookies?
+mechanical | give me a stand mixer or food processor safety tip for baking cookies.
+
+melt | what is the melting safety tip for {lower} cookies?
+melt | how do I safely melt chocolate or butter for cookies?
+
+overheating | what is the overheating safety tip for {lower} cookies?
+overheating | how do I prevent overheating butter, sugar, or chocolate when baking?
+
+perishable | what is the refrigeration safety tip for {lower} cookies?
+perishable | how should I keep perishable cookie dough or fillings safe?
+
+raw | is raw {lower} dough safe to taste?
+raw | can I eat raw {lower} cookie dough?
+raw | is it safe to eat raw cookie dough?
+raw | can I eat raw cookie dough?
+
+sharp | what is the sharp tool safety tip for {lower} cookies?
+sharp | give me a knife or grater safety tip for baking cookies.
+
+slip | what is the slip safety tip when baking {lower} cookies?
+slip | how do I prevent kitchen spills and slips while baking cookies?
+
+spice | what is the spice handling tip for {lower} cookies?
+spice | how do I safely handle strong spices when baking cookies?
+
+stain | what is the stain prevention tip for {lower} cookies?
+stain | how do I prevent food coloring or cocoa stains when baking cookies?
+
+steam | what is the steam safety tip for {lower} cookies?
+steam | give me a steam safety tip for baking cookies.
+steam | how do I avoid steam burns when opening the oven?
+
+storage | how should I safely store {lower} cookies?
+storage | what is the storage tip for {lower} cookies?
+storage | how should I store homemade cookies?
+
+toxic | what is the toxicity safety tip for {lower} cookies?
+toxic | what cookie ingredients are toxic to pets or unsafe if misused?
+
