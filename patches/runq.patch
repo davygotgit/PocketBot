@@ -1,0 +1,51 @@
+--- runq.c	2026-12-27 22:07:48.762877624 +0700
++++ runq.c	2026-12-27 22:35:40.110643719 +0700
+@@ -863,6 +863,12 @@
+     int next;        // will store the next token in the sequence
+     int token = prompt_tokens[0]; // kick off with the first token in the prompt
+     int pos = 0;     // position in the sequence
++
++    // --- CONFIDENCE TRACKING ---
++    double sum_log_prob = 0.0;
++    int gen_tokens = 0;
++    // ---------------------------
++
+     while (pos < steps) {
+ 
+         // forward the transformer to get logits for the next token
+@@ -874,12 +880,18 @@
+             next = prompt_tokens[pos + 1];
+         } else {
+             // otherwise sample the next token from the logits
++            softmax(logits, sampler->vocab_size); // <-- Ensure logits hold probabilities
+             next = sample(sampler, logits);
++            if (next != 2) { // Exclude EOS token from confidence average
++                float prob = logits[next];
++                sum_log_prob += log((double)(prob > 1e-7f ? prob : 1e-7f));
++                gen_tokens++;
++            }
+         }
+         pos++;
+ 
+-        // data-dependent terminating condition: the BOS (=1) token delimits sequences
+-        if (next == 1) { break; }
++        // data-dependent terminating condition: the BOS (=1) or EOS (=2) token delimits sequences
++        if (next == 1 || next == 2) { break; }
+ 
+         // print the token as string, decode it with the Tokenizer object
+         char* piece = decode(tokenizer, token, next);
+@@ -892,10 +904,12 @@
+     }
+     printf("\n");
+ 
+-    // report achieved tok/s (pos-1 because the timer starts after first iteration)
++    // report achieved tok/s and sequence confidence to stderr
+     if (pos > 1) {
+         long end = time_in_ms();
+-        fprintf(stderr, "achieved tok/s: %f\n", (pos-1) / (double)(end-start)*1000);
++        double conf_pct = (gen_tokens > 0) ? (exp(sum_log_prob / gen_tokens) * 100.0) : 100.0;
++        fprintf(stderr, "achieved tok/s: %f | confidence: %.1f%%\n",
++                (pos-1) / (double)(end-start)*1000, conf_pct);
+     }
+ 
+     free(prompt_tokens);
